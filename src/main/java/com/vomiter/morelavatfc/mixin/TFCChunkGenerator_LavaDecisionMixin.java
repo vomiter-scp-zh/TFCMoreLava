@@ -5,9 +5,9 @@ import com.vomiter.morelavatfc.core.ModFluids;
 import com.vomiter.morelavatfc.core.RockHelpers;
 import com.vomiter.morelavatfc.core.worldgen.LavaChunkDecider;
 import com.vomiter.morelavatfc.core.worldgen.LavaChunkFlag;
+import net.dries007.tfc.world.Seed;
 import net.dries007.tfc.world.TFCChunkGenerator;
 import net.dries007.tfc.world.chunkdata.ChunkData;
-import net.dries007.tfc.world.chunkdata.ChunkDataProvider;
 import net.dries007.tfc.world.chunkdata.RockData;
 import net.dries007.tfc.world.region.Units;
 import net.dries007.tfc.world.settings.RockSettings;
@@ -30,19 +30,14 @@ import java.util.function.Supplier;
 public abstract class TFCChunkGenerator_LavaDecisionMixin {
 
     @Shadow
-    private long noiseSamplerSeed;
+    private Seed seed;
 
     @Inject(
             method = "fillFromNoise",
             at = @At("TAIL")
     )
     private void decideLavaForChunk(
-            Executor mainExecutor,
-            Blender oldTerrainBlender,
-            RandomState rawState,
-            StructureManager structureFeatureManager,
-            ChunkAccess chunk,
-            CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir
+            Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir
     ) {
         if (!(chunk instanceof LavaChunkFlag flag)) {
             return;
@@ -51,7 +46,7 @@ public abstract class TFCChunkGenerator_LavaDecisionMixin {
         ChunkPos pos = chunk.getPos();
 
         boolean useCustom = LavaChunkDecider.isCustomLavaChunk(
-                noiseSamplerSeed,
+                seed.seed(),
                 pos,
                 1
         );

@@ -17,11 +17,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class LavaLikeFluid extends ForgeFlowingFluid {
+public abstract class LavaLikeFluid extends BaseFlowingFluid {
     protected LavaLikeFluid(Properties props) {
         super(props);
     }
@@ -63,7 +63,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
                 BlockState toPlace = TFCBlocks.ROCK_BLOCKS.get(rock)
                         .get(Rock.BlockType.HARDENED).get()
                         .defaultBlockState();
-                BlockState finalState = ForgeEventFactory.fireFluidPlaceBlockEvent(level, targetPos, targetPos, toPlace);
+                BlockState finalState = EventHooks.fireFluidPlaceBlockEvent(level, targetPos, targetPos, toPlace);
                 if (!finalState.isAir()) {
                     level.setBlock(targetPos, finalState, 3);
                     level.levelEvent(1501, targetPos, 0);
@@ -142,7 +142,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
 
 
     // from vanilla lava
-    public void animateTick(Level p_230567_, BlockPos p_230568_, FluidState p_230569_, RandomSource p_230570_) {
+    public void animateTick(Level p_230567_, BlockPos p_230568_, @NotNull FluidState p_230569_, @NotNull RandomSource p_230570_) {
         BlockPos blockpos = p_230568_.above();
         if (p_230567_.getBlockState(blockpos).isAir() && !p_230567_.getBlockState(blockpos).isSolidRender(p_230567_, blockpos)) {
             if (p_230570_.nextInt(100) == 0) {
@@ -154,7 +154,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
             }
 
             if (p_230570_.nextInt(200) == 0) {
-                p_230567_.playLocalSound((double)p_230568_.getX(), (double)p_230568_.getY(), (double)p_230568_.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.2F + p_230570_.nextFloat() * 0.2F, 0.9F + p_230570_.nextFloat() * 0.15F, false);
+                p_230567_.playLocalSound(p_230568_.getX(), p_230568_.getY(), p_230568_.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.2F + p_230570_.nextFloat() * 0.2F, 0.9F + p_230570_.nextFloat() * 0.15F, false);
             }
         }
 
@@ -164,7 +164,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
         return true;
     }
 
-    public void randomTick(Level p_230572_, BlockPos p_230573_, FluidState p_230574_, RandomSource p_230575_) {
+    public void randomTick(Level p_230572_, @NotNull BlockPos p_230573_, @NotNull FluidState p_230574_, @NotNull RandomSource p_230575_) {
         if (p_230572_.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
             int i = p_230575_.nextInt(3);
             if (i > 0) {
@@ -179,7 +179,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
                     BlockState blockstate = p_230572_.getBlockState(blockpos);
                     if (blockstate.isAir()) {
                         if (this.hasFlammableNeighbours(p_230572_, blockpos)) {
-                            p_230572_.setBlockAndUpdate(blockpos, net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(p_230572_, blockpos, p_230573_, Blocks.FIRE.defaultBlockState()));
+                            p_230572_.setBlockAndUpdate(blockpos, EventHooks.fireFluidPlaceBlockEvent(p_230572_, blockpos, p_230573_, Blocks.FIRE.defaultBlockState()));
                             return;
                         }
                     } else if (blockstate.blocksMotion()) {
@@ -194,7 +194,7 @@ public abstract class LavaLikeFluid extends ForgeFlowingFluid {
                     }
 
                     if (p_230572_.isEmptyBlock(blockpos1.above()) && this.isFlammable(p_230572_, blockpos1, Direction.UP)) {
-                        p_230572_.setBlockAndUpdate(blockpos1.above(), net.minecraftforge.event.ForgeEventFactory.fireFluidPlaceBlockEvent(p_230572_, blockpos1.above(), p_230573_, Blocks.FIRE.defaultBlockState()));
+                        p_230572_.setBlockAndUpdate(blockpos1.above(), EventHooks.fireFluidPlaceBlockEvent(p_230572_, blockpos1.above(), p_230573_, Blocks.FIRE.defaultBlockState()));
                     }
                 }
             }

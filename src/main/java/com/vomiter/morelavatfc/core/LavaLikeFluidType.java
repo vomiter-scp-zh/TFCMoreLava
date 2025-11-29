@@ -1,10 +1,10 @@
 package com.vomiter.morelavatfc.core;
 
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.function.Consumer;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.fluids.FluidType;
+import org.jetbrains.annotations.NotNull;
 
 public class LavaLikeFluidType extends FluidType {
     private final ResourceLocation still;
@@ -21,23 +21,38 @@ public class LavaLikeFluidType extends FluidType {
         this.tintColor = tintColor;
     }
 
-    @Override
-    public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-        consumer.accept(new IClientFluidTypeExtensions() {
-            @Override
-            public ResourceLocation getStillTexture() {
-                return still;
-            }
+    public ResourceLocation stillTexture() {
+        return still;
+    }
 
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return flowing;
-            }
+    public ResourceLocation flowingTexture() {
+        return flowing;
+    }
 
-            @Override
-            public int getTintColor() {
-                return tintColor != null ? tintColor : 0xFFFFFFFF;
-            }
-        });
+    public int tintColor() {
+        return tintColor != null ? tintColor : 0xFFFFFFFF;
+    }
+
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        for (ModFluids.LavaLikeFluidEntry entry : ModFluids.LAVAS.values()) {
+            LavaLikeFluidType type = (LavaLikeFluidType) entry.type().get();
+
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override
+                public @NotNull ResourceLocation getStillTexture() {
+                    return type.stillTexture();
+                }
+
+                @Override
+                public @NotNull ResourceLocation getFlowingTexture() {
+                    return type.flowingTexture();
+                }
+
+                @Override
+                public int getTintColor() {
+                    return type.tintColor();
+                }
+            }, type);
+        }
     }
 }

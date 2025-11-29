@@ -1,5 +1,5 @@
 {
-  "loader": "forge:fluid_container",
-  "parent": "forge:item/bucket",
+  "loader": "neoforge:fluid_container",
+  "parent": "neoforge:item/bucket",
   "fluid": "morelavatfc:intermediate_lava"
 }
