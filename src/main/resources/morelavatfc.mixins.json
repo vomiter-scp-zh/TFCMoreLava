@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vomiter.morelavatfc.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ChunkNoiseFiller_LavaRedirectMixin",
+    "FlowingFluid_LavaMixin",
+    "LavaFluid_Mixin",
+    "ProtoChunk_LavaFlagMixin",
+    "TFCChunkGenerator_LavaDecisionMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "morelavatfc.mixins.refmap.json"
+}

@@ -1,0 +1,16 @@
+{
+  "block.morelavatfc.fluid.felsic_lava": "Felsic Lava",
+  "item.morelavatfc.bucket.felsic_lava": "Felsic Lava Bucket",
+  "fluid.morelavatfc.felsic_lava": "Felsic Lava",
+  "block.morelavatfc.cauldron.felsic_lava": "Felsic Lava Cauldron",
+
+  "block.morelavatfc.fluid.intermediate_lava": "Intermediate Lava",
+  "item.morelavatfc.bucket.intermediate_lava": "Intermediate Lava Bucket",
+  "fluid.morelavatfc.intermediate_lava": "Intermediate Lava",
+  "block.morelavatfc.cauldron.intermediate_lava": "Intermediate Lava Cauldron",
+
+  "block.morelavatfc.fluid.mafic_lava": "Mafic Lava",
+  "item.morelavatfc.bucket.mafic_lava": "Mafic Lava Bucket",
+  "fluid.morelavatfc.mafic_lava": "Mafic Lava",
+  "block.morelavatfc.cauldron.mafic_lava": "Mafic Lava Cauldron"
+}
